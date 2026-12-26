@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   BookmarkCheck,
+  Download,
   Languages,
   Menu,
   Search,
@@ -18,6 +19,7 @@ interface HeaderProps {
   onNavigateWatchlist: () => void;
   onNavigateHome: () => void;
   onToggleMobileMenu: () => void;
+  onInstallClick: () => void;
 }
 
 export function Header({
@@ -28,6 +30,7 @@ export function Header({
   onNavigateWatchlist,
   onNavigateHome,
   onToggleMobileMenu,
+  onInstallClick,
 }: HeaderProps) {
   const [snowOpen, setSnowOpen] = useState(false);
   const t = UI_TRANSLATIONS[settings.uiLang];
@@ -321,6 +324,30 @@ export function Header({
             </div>
           )}
         </div>
+
+        {/* Install / Download App */}
+        <button
+          type="button"
+          onClick={onInstallClick}
+          className="liquid-pill"
+          title="Install or Download App"
+          aria-label="Install or Download App"
+          style={{
+            height: 36,
+            padding: '0 10px',
+            borderRadius: 10,
+            color: 'var(--accent)',
+            fontSize: '0.78rem',
+            fontWeight: 600,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 5,
+            cursor: 'pointer',
+          }}
+        >
+          <Download size={15} />
+          <span className="hide-sm">Install</span>
+        </button>
 
         {/* My Watchlist CTA */}
         <button
