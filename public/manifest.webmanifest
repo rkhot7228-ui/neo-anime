@@ -1,0 +1,17 @@
+{
+  "name": "NEO.ANIME — All Anime in One Place",
+  "short_name": "NEO.ANIME",
+  "description": "Liquid Glass anime discovery, airing schedule, watchlist tracker, and 1080p local player with Web Audio Sound Boost.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06070a",
+  "theme_color": "#a3e635",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
