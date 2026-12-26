@@ -5,6 +5,7 @@ import { applyFavicon } from './components/AppIcons';
 import { ContinueWatching } from './components/ContinueWatching';
 import { Header } from './components/Header';
 import { HeroCarousel } from './components/HeroCarousel';
+import { InstallModal } from './components/InstallModal';
 import { LocalPlayerPage } from './components/LocalPlayerPage';
 import { RecommendPage } from './components/RecommendPage';
 import { RightSidebar } from './components/RightSidebar';
@@ -70,6 +71,8 @@ export function App() {
   const [autoPlayTrailer, setAutoPlayTrailer] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const t = UI_TRANSLATIONS[settings.uiLang];
@@ -81,6 +84,25 @@ export function App() {
   useEffect(() => {
     applyFavicon(settings.appIcon);
   }, [settings.appIcon]);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (deferredPrompt?.prompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      setDeferredPrompt(null);
+    } else {
+      setInstallModalOpen(true);
+    }
+  };
 
   // Global ⌘S / Ctrl+S Quick Search shortcut (like reanime.cz)
   useEffect(() => {
@@ -197,6 +219,7 @@ export function App() {
           onNavigateWatchlist={() => setActivePage('watchlist')}
           onNavigateHome={() => setActivePage('home')}
           onToggleMobileMenu={() => setMobileMenuOpen((v) => !v)}
+          onInstallClick={() => void handleInstallClick()}
         />
 
         <div className="app-body">
@@ -422,6 +445,11 @@ export function App() {
         settings={settings}
         onUpdateSettings={updateSettings}
         onClose={() => setSettingsOpen(false)}
+      />
+
+      <InstallModal
+        open={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
       />
     </>
   );
